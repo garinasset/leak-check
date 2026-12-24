@@ -19,8 +19,8 @@ cd leak-check
 echo "正在引入示例数据库"
 cp ./example.db ./db/leak-check.db
 
-echo "正在安装 Python 3.14"
-uv python install 3.14
+echo "正在安装 Python 3.15"
+uv python install 3.15
 uv python list
 
 echo "正在创建虚拟环境"

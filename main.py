@@ -15,12 +15,11 @@ from lib.aggregation import clean_str_set, clean_int_set, clean_id_set
 from lib.masking import mask_list
 
 app = FastAPI(
-    root_path="/leak-check",
-    title="172.16.1.4",
+    title="厘查 API © 嘉林数据",
     version="3.0.0",
-    summary="个人信息 “泄漏” 查询接口",
+    summary="🚀🚀🚀",
     contact={
-        "name": "嘉林数据",
+        "name": "技术支持",
         "url": "https://leak-check.garinasset.com",
         "email": "contact@garinasset.com",
     },
@@ -39,7 +38,7 @@ app.add_middleware(
 )
 
 
-@app.get("", summary="Hello leak-check! 🚀 http://172.16.1.4/leak-check",
+@app.get("/", summary="Hello leak-check! 🚀",
          response_class=PlainTextResponse,
          responses={
              200: {
@@ -55,7 +54,7 @@ async def root():
     return f"Hello leak-check!\n"
 
 
-@app.get("/", summary="响应 数据库 记录",
+@app.get("/counts", summary="响应 数据库记录数",
          response_class=PlainTextResponse,
          responses={
              200: {

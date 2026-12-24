@@ -76,7 +76,7 @@ SessionDep = Annotated[Session, Depends(get_session)]
 def read_counts(session: SessionDep) -> str:
     stmt = select(func.max(Person.rowid))
     counts = session.exec(stmt).one()
-    return str(counts)
+    return str(counts if counts is not None else 0)
 
 
 def read_persons_by_dig(

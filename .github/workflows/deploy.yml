@@ -1,0 +1,37 @@
+name: Deploy
+
+on:
+  push:
+    branches:
+      - main
+
+env:
+  APP_NAME: leak-check
+
+jobs:
+  deploy-china:
+    name: Deploy to CHINA
+    runs-on: self-hosted
+    environment:
+      name: 大中华区服务器集群
+
+    steps:
+      - name: Deploy to CHINA servers
+        env:
+          COMMIT_SHA: ${{ github.sha }}
+        run: |
+          [[ "$APP_NAME" =~ ^[a-zA-Z0-9][a-zA-Z0-9._-]*$ ]]
+          ssh -6 \
+            -o StrictHostKeyChecking=no \
+            ${{ secrets.SERVER_USER }}@${{ secrets.SERVER_HOST_CHINA }} \
+            "
+            if [ ! -d /home/deploy/${APP_NAME}/.git ]; then
+              git clone git@github.com:garinasset/${APP_NAME}.git /home/deploy/${APP_NAME} || exit 1
+            fi &&
+            cd /home/deploy/${APP_NAME} &&
+            git remote set-url origin git@github.com:garinasset/${APP_NAME}.git &&
+            git fetch origin &&
+            git reset --hard ${COMMIT_SHA} &&
+            chmod +x deploy.sh &&
+            APP_NAME=${APP_NAME} ./deploy.sh
+            "

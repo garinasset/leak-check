@@ -45,6 +45,6 @@ class ModelRequestQuery(BaseModel):
             raise ValueError("q 必须是身份证号 | 手机号 | 邮箱 | QQ 号之一")
 
         # 顺便统一清洗后的值（可选）
-        values["q"] = cleaned
+        values["q"] = q_ if values["type"] == "email" else cleaned
 
         return values

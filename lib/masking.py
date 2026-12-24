@@ -93,4 +93,5 @@ def mask_list(field: str, values: Iterable) -> list[str]:
         mask_value(field, v)
         for v in values
         if v is not None and str(v).strip()
+        and not (field in ("qq", "weibo") and str(v).strip() == "0")
     })

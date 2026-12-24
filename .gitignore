@@ -16,3 +16,6 @@ wheels/
 .idea/
 /db/leak-check.db
 attach.sh
+
+.DS_Store
+tests/main_and_crud

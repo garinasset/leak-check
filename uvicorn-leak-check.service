@@ -1,17 +1,17 @@
 [Unit]
-Description=「leak-check」 API (uvicorn)
+Description=leak-check API (uvicorn)
 After=network.target
 
 [Service]
 Type=simple
-User=debian
-WorkingDirectory=/home/debian/leak-check
+User=deploy
+WorkingDirectory=/home/deploy/leak-check
 
 # 环境变量
-Environment="PATH=/home/debian/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin"
+Environment="PATH=/home/deploy/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin"
 
 # 启动命令
-ExecStart=/home/debian/.local/bin/uv run uvicorn main:app --host 0.0.0.0 --port 3001  --workers 4
+ExecStart=/home/deploy/.local/bin/uv run uvicorn main:app --host 127.0.0.1 --port 3004 --root-path /leak-check --proxy-headers --forwarded-allow-ips=127.0.0.1
 
 # 自动重启
 Restart=always
